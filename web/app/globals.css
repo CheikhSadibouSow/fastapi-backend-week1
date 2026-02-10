@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-blue: #0047AB;
+  --brand-cyan: #00d4ff;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(0, 71, 171, 0.15);
+  --glow: rgba(0, 212, 255, 0.2);
+}
+
+.dark {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #0f1419;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(0, 212, 255, 0.2);
+  --glow: rgba(0, 212, 255, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Glassmorphism cards */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+}
+
+.glass:hover {
+  border-color: rgba(0, 212, 255, 0.35);
+  box-shadow: 0 0 20px var(--glow);
+}
+
+/* Micro-interactions */
+@media (prefers-reduced-motion: no-preference) {
+  .glass,
+  button,
+  a[href] {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .glass:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* Focus visible */
+*:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
+/* Zone scrollable expériences */
+.scroll-experiences {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.4) var(--bg-secondary);
+}
+.scroll-experiences::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-experiences::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+.scroll-experiences::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.4);
+  border-radius: 3px;
+}
+.scroll-experiences::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.6);
+}
